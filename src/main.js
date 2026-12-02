@@ -54,7 +54,7 @@ export default async ({ req, res, log }) => {
       const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "accept": "application/json", "api-key": BREVO_KEY, "content-type": "application/json" },
-        body: JSON.stringify({ sender: { name: "Illumilight", email: "pmtraders96@gmail.com" }, to: [{ email: toEmail, name: toName }], subject, htmlContent })
+        body: JSON.stringify({ sender: { name: "Illuminati org", email: "illumiafrica975@gmail.com" }, to: [{ email: toEmail, name: toName }], subject, htmlContent })
       });
       const data = await brevoRes.json();
       log("brevo sent " + JSON.stringify(data));
