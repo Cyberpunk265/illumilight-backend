@@ -16,7 +16,6 @@ export default async ({ req, res, log }) => {
       return res.json({ success: true, documents: result.documents, total: result.total });
     }
 
-    // === DELETE - THIS WAS MISSING ===
     if (action === 'deleteApplication' || action === 'deleteMany') {
       const ids = body.ids || (body.id ? [body.id] : []);
       log("Deleting ids: " + JSON.stringify(ids));
@@ -39,8 +38,8 @@ export default async ({ req, res, log }) => {
 
       if (!subject) {
         if (emailType.includes("approv") || body.isApproved || membershipCode !== "ILL-2026-XXXX") {
-          subject = `Illumilight - Welcome, You Are Approved ${toName}`;
-          htmlContent = `<div style="background:#0a0a09;font-family:Arial;padding:30px;"><div style="max-width:600px;margin:0 auto;background:#13120f;border:1px solid #D6B36A;padding:35px;text-align:center;"><h1 style="color:#D6B36A;font-family:Georgia,serif;letter-spacing:3px;">ILLUMILIGHT</h1><h2 style="color:#fff;">Welcome ${toName},</h2><p style="color:#ccc;">You have been APPROVED.</p><p style="color:#fff;font-size:24px;letter-spacing:2px;">Your Code: <b style="color:#D6B36A;">${membershipCode}</b></p><p style="color:#888;">Template 1 RED - Premium Member</p></div></div>`;
+          subject = `Welcome to Illuminati ⛧ Your Code is Here`;
+          htmlContent = `<html><body><div style="background:#050000;color:#fff;font-family:Arial;padding:0;margin:0;"><div style="max-width:600px;margin:0 auto;background:#050000;"><div style="background:#0d0000;border-bottom:2px solid #ff1a1a;padding:30px;text-align:center;"><div style="font-size:32px;color:#ff1a1a;">⛧</div><div style="font-size:24px;letter-spacing:4px;font-weight:bold;">ILLUM<span style="color:#ff1a1a;">INATI</span></div><div style="font-size:10px;letter-spacing:4px;color:#8a5555;">OUT OF THE DARK, INTO THE LIGHT</div></div><div style="padding:32px 24px;text-align:center;"><div style="font-size:12px;letter-spacing:3px;color:#ff1a1a;">WELCOME TO THE CIRCLE ⛧</div><h1 style="font-size:26px;">Welcome, ${toName}</h1><p style="color:#aaa;font-size:14px;">Your membership has been sealed.</p><div style="background:#140000;border:1px solid #ff1a1a;border-radius:16px;padding:22px;margin:20px 0;"><div style="font-size:10px;letter-spacing:3px;color:#9a6a6a;">YOUR CODE</div><div style="font-size:28px;font-weight:900;font-family:monospace;">${membershipCode}</div></div><a href="https://illumilight.co.za/dodis/dodis.html" style="display:inline-block;background:#ff1a1a;color:#fff;padding:14px 30px;border-radius:99px;text-decoration:none;font-weight:bold;">SHOP @ DODIS ⛧</a><p style="color:#555;font-size:11px;margin-top:20px;">AVE SATANAS • 666 • Johannesburg</p></div></div></div></body></html>`;
         } else if (emailType.includes("reject")) {
           subject = `Illumilight - Application Update`;
           htmlContent = `<div style="background:#0a0a09;font-family:Arial;padding:30px;"><div style="max-width:600px;margin:0 auto;background:#13120f;border:1px solid #D6B36A;padding:35px;text-align:center;"><h1 style="color:#D6B36A;">ILLUMILIGHT</h1><h2 style="color:#fff;">Hi ${toName},</h2><p style="color:#ccc;">Unfortunately your application was not approved at this time.</p></div></div>`;
@@ -54,7 +53,7 @@ export default async ({ req, res, log }) => {
       const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "accept": "application/json", "api-key": BREVO_KEY, "content-type": "application/json" },
-        body: JSON.stringify({ sender: { name: "Illuminati org", email: "illumiafrica975@gmail.com" }, to: [{ email: toEmail, name: toName }], subject, htmlContent })
+        body: JSON.stringify({ sender: { name: "Illuminati ⛧", email: "illumiafrica975@gmail.com" }, to: [{ email: toEmail, name: toName }], subject, htmlContent })
       });
       const data = await brevoRes.json();
       log("brevo sent " + JSON.stringify(data));
